@@ -16,6 +16,11 @@ export async function login(email: string, password: string) {
     sameSite: "lax",
     path: "/",
   });
+  cookieStore.set("email", email, {
+    httpOnly: true,
+    sameSite: "lax",
+    path: "/",
+  });
 
   redirect(role === "admin" ? "/admin" : "/dashboard");
 }
@@ -23,6 +28,7 @@ export async function login(email: string, password: string) {
 export async function logout() {
   const cookieStore = await cookies();
   cookieStore.delete("role");
+  cookieStore.delete("email");
 
   redirect("/login");
 }
