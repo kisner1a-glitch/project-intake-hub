@@ -6,3 +6,13 @@ CREATE TABLE IF NOT EXISTS users (
     status TEXT NOT NULL DEFAULT 'pending',
     created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+
+CREATE TABLE IF NOT EXISTS intakes (
+    id SERIAL PRIMARY KEY,
+    client_name TEXT NOT NULL,
+    contact_email TEXT NOT NULL,
+    project_type TEXT NOT NULL,
+    status TEXT NOT NULL DEFAULT 'Pending',
+    submitted_at TIMESTAMP NOT NULL DEFAULT now(),
+    notes TEXT
+);
