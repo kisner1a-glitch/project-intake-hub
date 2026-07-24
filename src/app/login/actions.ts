@@ -19,3 +19,10 @@ export async function login(email: string, password: string) {
 
   redirect(role === "admin" ? "/admin" : "/dashboard");
 }
+
+export async function logout() {
+  const cookieStore = await cookies();
+  cookieStore.delete("role");
+
+  redirect("/login");
+}

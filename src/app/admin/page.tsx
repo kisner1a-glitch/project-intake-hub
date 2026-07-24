@@ -1,5 +1,6 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import { logout } from "@/app/login/actions";
 
 type FakeUser = {
   name: string;
@@ -25,12 +26,24 @@ export default async function AdminPage() {
   return (
     <div className="flex flex-1 items-center justify-center bg-zinc-50 px-4 py-16 dark:bg-black">
       <div className="w-full max-w-2xl rounded-2xl border border-black/[.08] bg-white p-8 shadow-sm dark:border-white/[.145] dark:bg-zinc-950">
-        <h1 className="text-2xl font-semibold tracking-tight text-black dark:text-zinc-50">
-          Admin dashboard
-        </h1>
-        <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
-          Review pending user sign-ups.
-        </p>
+        <div className="flex items-start justify-between">
+          <div>
+            <h1 className="text-2xl font-semibold tracking-tight text-black dark:text-zinc-50">
+              Admin dashboard
+            </h1>
+            <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+              Review pending user sign-ups.
+            </p>
+          </div>
+          <form action={logout}>
+            <button
+              type="submit"
+              className="rounded-full border border-black/[.15] px-4 py-1.5 text-sm font-medium text-black transition-colors hover:bg-black/[.05] dark:border-white/[.2] dark:text-zinc-50 dark:hover:bg-white/[.1]"
+            >
+              Log out
+            </button>
+          </form>
+        </div>
 
         <div className="mt-6 overflow-x-auto">
           <table className="w-full text-left text-sm">
