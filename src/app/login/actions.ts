@@ -17,5 +17,5 @@ export async function login(email: string, password: string) {
     path: "/",
   });
 
-  redirect("/dashboard");
+  redirect(role === "admin" ? "/admin" : "/dashboard");
 }
