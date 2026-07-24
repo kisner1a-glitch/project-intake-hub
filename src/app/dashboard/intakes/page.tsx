@@ -2,6 +2,8 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { query } from "@/lib/db";
 
+export const dynamic = "force-dynamic";
+
 type IntakeStatus = "Pending" | "In Review" | "Approved" | "Rejected";
 
 type Intake = {
